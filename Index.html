@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISC ENTERPRISE | Affordable Data Bundles in Ghana</title>
+  <meta name="description" content="Buy fast, reliable, and affordable MTN, Telecel, and AirtelTigo data bundles in Ghana with ISC ENTERPRISE." />
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --mtn: #ffcc00;
+      --telecel: #e60000;
+      --airteltigo: #003399;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: var(--primary); color: #fff; padding: 1rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.5px; }
+    .logo span { color: #38bdf8; }
+    nav a { color: #cbd5e1; text-decoration: none; margin-left: 1.2rem; font-size: 0.95rem; }
+    nav a:hover { color: #fff; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff; text-align: center; padding: 3.5rem 5%;
+    }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+    .hero p { color: #cbd5e1; max-width: 600px; margin: 0 auto 1.5rem; }
+    .btn {
+      display: inline-block; background: #38bdf8; color: #0f172a;
+      padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+    .container { max-width: 1100px; margin: 2.5rem auto; padding: 0 5%; }
+    h2.section-title { font-size: 1.6rem; margin-bottom: 1rem; text-align: center; }
+    .tabs { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.6rem 1.4rem; border: 2px solid #cbd5e1; background: #fff;
+      border-radius: 999px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active[data-net="MTN"] { background: var(--mtn); border-color: var(--mtn); color: #000; }
+    .tab-btn.active[data-net="Telecel"] { background: var(--telecel); border-color: var(--telecel); color: #fff; }
+    .tab-btn.active[data-net="AirtelTigo"] { background: var(--airteltigo); border-color: var(--airteltigo); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-top: 5px solid var(--mtn); text-align: center;
+    }
+    .card.Telecel { border-top-color: var(--telecel); }
+    .card.AirtelTigo { border-top-color: var(--airteltigo); }
+    .badge { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .size { font-size: 2rem; font-weight: 800; margin: 0.4rem 0; }
+    .price { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 0.4rem; }
+    .validity { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.1rem; }
+    .buy-btn {
+      width: 100%; padding: 0.65rem; background: var(--primary); color: #fff;
+      border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+    .buy-btn:hover { background: var(--accent); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .panel { background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .panel h3 { margin-bottom: 1rem; }
+    input {
+      width: 100%; padding: 0.7rem; margin-bottom: 0.85rem;
+      border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.65rem 0.4rem; border-bottom: 1px solid #e2e8f0; }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      align-items: center; justify-content: center; padding: 1rem; z-index: 200;
+    }
+    .modal-box { background: #fff; padding: 1.75rem; border-radius: 12px; max-width: 420px; width: 100%; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; }
+    footer {
+      background: var(--primary); color: #94a3b8; text-align: center;
+      padding: 2rem 5%; margin-top: 4rem; font-size: 0.9rem;
+    }
+    footer a { color: #38bdf8; text-decoration: none; margin: 0 0.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ISC <span>ENTERPRISE</span></div>
+    <nav>
+      <a href="#bundles">Bundles</a>
+      <a href="#track">Track Order</a>
+      <a href="#leaderboard">Leaderboard</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Fast & Reliable Data Bundles</h1>
+    <p>Instant non-expiry MTN, Telecel, and AirtelTigo data packages delivered straight to your line across Ghana.</p>
+    <a href="#bundles" class="btn">Buy Data Now</a>
+  </section>
+
+  <main class="container" id="bundles">
+    <h2 class="section-title">Select Your Network</h2>
+    <div class="tabs">
+      <button class="tab-btn active" data-net="MTN" onclick="filterBundles('MTN')">MTN Ghana</button>
+      <button class="tab-btn" data-net="Telecel" onclick="filterBundles('Telecel')">Telecel</button>
+      <button class="tab-btn" data-net="AirtelTigo" onclick="filterBundles('AirtelTigo')">AirtelTigo</button>
+    </div>
+
+    <div class="grid" id="bundle-grid"></div>
+
+    <div class="two-col">
+      <div class="panel" id="track">
+        <h3>Track Your Order</h3>
+        <input type="text" id="track-input" placeholder="Enter Order ID (e.g., ISC-1024)" />
+        <button class="buy-btn" onclick="trackOrder()">Check Status</button>
+        <p id="track-result" style="margin-top: 0.85rem; font-weight: 600;"></p>
+      </div>
+
+      <div class="panel" id="leaderboard">
+        <h3>Customer Challenge Leaderboard</h3>
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Customer</th><th>Points</th></tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="order-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Order Bundle</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <p id="modal-summary" style="margin-bottom: 1rem; color: #475569;"></p>
+      <input type="tel" id="recipient-phone" placeholder="Recipient Phone Number (e.g., 024XXXXXXX)" required />
+      <input type="text" id="customer-name" placeholder="Your Name (for Leaderboard points)" />
+      <button class="buy-btn" onclick="submitOrder()">Proceed to Order</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 ISC ENTERPRISE. All Rights Reserved.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="#bundles">Bundles</a> |
+      <a href="#track">Order Status</a> |
+      <a href="https://wa.me" target="_blank">WhatsApp Support</a>
+    </p>
+  </footer>
+
+  <script>
+    const bundles = [
+      { network: "MTN", size: "1 GB", price: 6.00, validity: "Non-Expiry" },
+      { network: "MTN", size: "2 GB", price: 11.50, validity: "Non-Expiry" },
+      { network: "MTN", size: "5 GB", price: 27.00, validity: "Non-Expiry" },
+      { network: "MTN", size: "10 GB", price: 52.00, validity: "Non-Expiry" },
+      { network: "Telecel", size: "2 GB", price: 10.00, validity: "Non-Expiry" },
+      { network: "Telecel", size: "5 GB", price: 24.00, validity: "Non-Expiry" },
+      { network: "Telecel", size: "10 GB", price: 46.00, validity: "Non-Expiry" },
+      { network: "AirtelTigo", size: "2 GB", price: 9.50, validity: "Non-Expiry" },
+      { network: "AirtelTigo", size: "5 GB", price: 22.00, validity: "Non-Expiry" },
+      { network: "AirtelTigo", size: "10 GB", price: 42.00, validity: "Non-Expiry" }
+    ];
+
+    const leaderboardData = [
+      { name: "Bismark", points: 10 },
+      { name: "Ella", points: 9 },
+      { name: "Daajoe", points: 3 }
+    ];
+
+    let selectedBundle = null;
+
+    function filterBundles(network) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.net === network);
+      });
+      const grid = document.getElementById('bundle-grid');
+      grid.innerHTML = '';
+      bundles.filter(b => b.network === network).forEach(b => {
+        const card = document.createElement('div');
+        card.className = `card ${b.network}`;
+        card.innerHTML = `
+          <div class="badge">${b.network}</div>
+          <div class="size">${b.size}</div>
+          <div class="price">GHS ${b.price.toFixed(2)}</div>
+          <div class="validity">${b.validity}</div>
+          <button class="buy-btn" onclick="openModal('${b.network}', '${b.size}', ${b.price})">Buy Now</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboard-body');
+      const sorted = [...leaderboardData].sort((a, b) => b.points - a.points);
+      tbody.innerHTML = sorted.map((user, idx) => `
+        <tr>
+          <td>#${idx + 1}</td>
+          <td>${user.name}</td>
+          <td><strong>${user.points} pts</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function openModal(network, size, price) {
+      selectedBundle = { network, size, price };
+      document.getElementById('modal-title').innerText = `${network} ${size} Bundle`;
+      document.getElementById('modal-summary').innerText = `Amount Payable: GHS ${price.toFixed(2)}`;
+      document.getElementById('order-modal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('order-modal').style.display = 'none';
+    }
+
+    function submitOrder() {
+      const phone = document.getElementById('recipient-phone').value.trim();
+      const name = document.getElementById('customer-name').value.trim() || "Customer";
+      if (!phone) {
+        alert("Please enter the recipient phone number.");
+        return;
+      }
+      const orderId = "ISC-" + Math.floor(1000 + Math.random() * 9000);
+      localStorage.setItem(orderId, JSON.stringify({
+        id: orderId, name, phone,
+        bundle: `${selectedBundle.network} ${selectedBundle.size}`,
+        status: "Processing - Awaiting Payment Confirmation"
+      }));
+      alert(`Order Created!\nOrder ID: ${orderId}\nSave this ID to track your delivery.`);
+      closeModal();
+    }
+
+    function trackOrder() {
+      const id = document.getElementById('track-input').value.trim().toUpperCase();
+      const resultEl = document.getElementById('track-result');
+      const saved = localStorage.getItem(id);
+      if (saved) {
+        const order = JSON.parse(saved);
+        resultEl.style.color = "#16a34a";
+        resultEl.innerText = `${order.bundle} for ${order.phone}: ${order.status}`;
+      } else {
+        resultEl.style.color = "#dc2626";
+        resultEl.innerText = "Order ID not found. Please check and try again.";
+      }
+    }
+
+    filterBundles('MTN');
+    renderLeaderboard();
+  </script>
+</body>
+</html>
+  
+  
