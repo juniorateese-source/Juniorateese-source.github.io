@@ -24,7 +24,7 @@ body {
   line-height: 1.5;
 }
 
-/* --- TOP NAVBAR --- */
+/* TOP NAVBAR */
 .navbar {
   background: var(--white);
   padding: 14px 24px;
@@ -91,7 +91,7 @@ body {
   justify-content: center;
 }
 
-/* --- PROMO BANNER --- */
+/* PROMO BANNER */
 .promo-banner {
   background: var(--navy-dark);
   color: var(--white);
@@ -154,14 +154,14 @@ body {
   font-size: 1rem;
 }
 
-/* --- CONTAINER --- */
+/* CONTAINER */
 .container {
   max-width: 1140px;
   margin: 22px auto;
   padding: 0 18px;
 }
 
-/* --- HERO GREETING CARD --- */
+/* HERO GREETING CARD */
 .hero-card {
   background: var(--gold-gradient);
   border-radius: 16px;
@@ -290,7 +290,7 @@ body {
   font-weight: 700;
 }
 
-/* --- SECTION CARDS --- */
+/* SECTION CARDS */
 .section-box {
   background: var(--white);
   border-radius: 16px;
@@ -306,7 +306,7 @@ body {
   margin-bottom: 16px;
 }
 
-/* --- PLACE NEW ORDER (3 NETWORKS) --- */
+/* PLACE NEW ORDER (3 NETWORKS) */
 .networks-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -358,7 +358,7 @@ body {
   font-weight: 700;
 }
 
-/* --- STATS SUMMARY CARD --- */
+/* STATS SUMMARY CARD */
 .stats-card {
   background: var(--gold-gradient);
   border-radius: 16px;
@@ -413,7 +413,7 @@ body {
   cursor: pointer;
 }
 
-/* --- QUICK ACTIONS GRID (COLORED TILES LIKE REFERENCE) --- */
+/* QUICK ACTIONS GRID */
 .quick-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
@@ -468,7 +468,7 @@ body {
   font-weight: 600;
 }
 
-/* --- FOOTER --- */
+/* FOOTER */
 footer {
   background: var(--white);
   border-top: 1px solid var(--border-color);
@@ -573,7 +573,7 @@ footer {
   color: var(--text-muted);
 }
 
-/* --- RESPONSIVE (MOBILE & TABLET) --- */
+/* RESPONSIVE */
 @media (max-width: 768px) {
   .networks-grid {
     grid-template-columns: repeat(3, 1fr);
