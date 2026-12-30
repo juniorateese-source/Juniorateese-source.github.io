@@ -63,12 +63,4 @@ document.addEventListener("click", e => {
   if(t.id === "send"){
     const phone = $("phone").value.replace(/\s/g,"");
     if(!/^0\d{9}$/.test(phone)){ $("err").textContent = "Enter a 10-digit number starting with 0."; return; }
-    const text = `Hello Isc Data-Hub, I want ${net} ${pick[0]} (GH₵ ${pick[1]}) for ${phone}.` + (user ? ` Name: ${user}` : "");
-    window.open(`https://wa.me/233550698143?text=${encodeURIComponent(text)}`, "_blank");
-    gb += parseInt(pick[0]); sum += pick[1];
-    orders.unshift(`${net} ${pick[0]} for ${phone}, GH₵ ${pick[1]} (opened in WhatsApp)`);
-    $("buy").close(); render();
-  }
-});
-$("theme").onchange = e => document.documentElement.dataset.theme = e.target.value;
-render();
+    const text = `Hello Isc Data-Hub, I want ${net} ${pick[0]} (GH
