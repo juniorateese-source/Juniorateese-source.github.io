@@ -1,240 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISC Data-Hub | Affordable Data Bundles in Ghana</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="https://cloudflare.com">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isc Data-Hub</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- TOP NAVBAR -->
-  <header class="navbar">
-    <a href="#" class="brand-logo">
-      <div class="brand-icon"><i class="fa-solid fa-wifi"></i></div>
-      ISC Data-<span>Hub</span>
-    </a>
-    <div class="nav-actions">
-      <button class="nav-icon-btn" title="Notifications"><i class="fa-regular fa-bell"></i></button>
-      <button class="nav-icon-btn" title="Wallet"><i class="fa-regular fa-credit-card"></i></button>
-      <button class="menu-toggle-btn" title="Menu"><i class="fa-solid fa-bars"></i></button>
-    </div>
-  </header>
-
-  <!-- DARK PROMO BANNER -->
-  <div class="promo-banner" id="promoBanner">
-    <div class="promo-left">
-      <div class="promo-icon"><i class="fa-solid fa-gift"></i></div>
-      <div class="promo-text">
-        <h4>Instant Automated Data Delivery</h4>
-        <p>Affordable MTN, Telecel &amp; AirtelTigo bundles available 24/7 on ISC Data-Hub.</p>
+<header>
+  <h1>Isc Data-Hub</h1>
+  <button id="menuBtn" aria-expanded="false">☰ Menu</button>
+</header>
+<nav id="menu">
+  <button data-page="home">Home</button>
+  <button data-page="orders">My orders</button>
+  <button data-page="settings">Settings</button>
+  <button data-page="contact">Contact us</button>
+  <button id="auth">Log in</button>
+</nav>
+<main>
+  <section id="home">
+    <div class="panel hero">
+      <h2 id="greet"></h2>
+      <p id="hello">Choose your network, then pick a bundle.</p>
+      <div class="quick">
+        <button id="deposit">Deposit</button>
+        <button data-page="orders">My orders</button>
+        <button id="checker">Result checkers</button>
+        <button data-page="contact">Need help</button>
       </div>
     </div>
-    <div class="promo-right">
-      <a href="https://wa.me" target="_blank" class="btn-join">Join channel</a>
-      <button class="close-banner" onclick="document.getElementById('promoBanner').style.display='none'">&times;</button>
+    <h2>Place new order</h2>
+    <div class="tabs">
+      <button data-net="MTN" aria-pressed="true">MTN</button>
+      <button data-net="AirtelTigo" aria-pressed="false">AirtelTigo</button>
+      <button data-net="Telecel" aria-pressed="false">Telecel</button>
     </div>
-  </div>
-
-  <!-- MAIN CONTAINER -->
-  <main class="container">
-
-    <!-- HERO GREETING CARD -->
-    <section class="hero-card">
-      <div class="hero-top">
-        <div>
-          <h1 class="greeting-title" id="autoGreeting">Mema wo aha, ATEESE ISAAC JUNIOR 🔥🔥🔥</h1>
-          <p class="greeting-sub" id="autoSubGreeting">Good Afternoon! Welcome to ISC Data-Hub</p>
-          <span class="reseller-pill">Where Resellers Meet</span>
-        </div>
-        <div class="profile-actions">
-          <div class="circle-badge" title="Settings"><i class="fa-solid fa-gear"></i></div>
-          <div class="circle-badge white" title="Account"><i class="fa-regular fa-user"></i></div>
-        </div>
-      </div>
-
-      <div class="hero-buttons">
-        <a href="#deposit" class="hero-btn btn-deposit"><i class="fa-solid fa-wallet"></i> Deposit Now</a>
-        <a href="#orders" class="hero-btn btn-dark"><i class="fa-solid fa-box"></i> Orders</a>
-        <a href="#transactions" class="hero-btn btn-dark"><i class="fa-solid fa-receipt"></i> Transactions</a>
-        <a href="#bulk" class="hero-btn btn-dark"><i class="fa-solid fa-layer-group"></i> Bulk</a>
-        <a href="#store" class="hero-btn btn-dark"><i class="fa-solid fa-store"></i> Agent Store</a>
-      </div>
-
-      <div class="hero-footer">
-        <div class="trust-tags">
-          <span><i class="fa-solid fa-bolt"></i> Instant</span>
-          <span><i class="fa-solid fa-shield-halved"></i> Secure</span>
-          <span><i class="fa-regular fa-clock"></i> 24/7</span>
-        </div>
-        <a href="https://wa.me" target="_blank" class="need-help-pill">Need Help &rsaquo;</a>
-      </div>
-    </section>
-
-    <!-- PLACE NEW ORDER (3 NETWORKS - CHECKERS REMOVED) -->
-    <section class="section-box">
-      <h2 class="section-title">Place New Order</h2>
-      <div class="networks-grid">
-        <a href="#order-mtn" class="network-card mtn" onclick="selectNetwork('MTN')">
-          <div class="net-badge mtn">MTN</div>
-          <span class="network-name">MTN</span>
-        </a>
-        <a href="#order-at" class="network-card at" onclick="selectNetwork('AirtelTigo')">
-          <div class="net-badge at"><i class="fa-regular fa-face-smile"></i></div>
-          <span class="network-name">ATigo</span>
-        </a>
-        <a href="#order-telecel" class="network-card telecel" onclick="selectNetwork('Telecel')">
-          <div class="net-badge telecel">t</div>
-          <span class="network-name">Telecel</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- STATS SUMMARY CARD -->
-    <section class="stats-card">
-      <div class="stat-item">
-        <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
-        <span class="stat-label">Balance</span>
-        <span class="stat-value">GHS 0.00</span>
-        <button class="mini-deposit-btn">+ Deposit</button>
-      </div>
-      <div class="stat-item">
-        <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
-        <span class="stat-label">Orders Today</span>
-        <span class="stat-value">0</span>
-      </div>
-      <div class="stat-item">
-        <div class="stat-icon"><i class="fa-solid fa-database"></i></div>
-        <span class="stat-label">GB Sold Today</span>
-        <span class="stat-value">0.0 GB</span>
-      </div>
-      <div class="stat-item">
-        <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
-        <span class="stat-label">Revenue Today</span>
-        <span class="stat-value">GHS 0.00</span>
-      </div>
-    </section>
-
-    <!-- QUICK ACTIONS (SPIN & GAMES REMOVED) -->
-    <section class="section-box">
-      <h2 class="section-title">Quick Actions</h2>
-      <div class="quick-grid">
-        <a href="#order" class="quick-item">
-          <div class="q-icon"><i class="fa-solid fa-bag-shopping"></i></div>
-          <span class="quick-label">Order</span>
-        </a>
-        <a href="#reports" class="quick-item">
-          <div class="q-icon"><i class="fa-solid fa-chart-line"></i></div>
-          <span class="quick-label">Reports</span>
-        </a>
-        <a href="#data" class="quick-item">
-          <div class="q-icon"><i class="fa-solid fa-server"></i></div>
-          <span class="quick-label">Data</span>
-        </a>
-        <a href="#deposit" class="quick-item">
-          <div class="q-icon gold"><i class="fa-solid fa-money-bill-wave"></i></div>
-          <span class="quick-label">Deposit</span>
-        </a>
-        <a href="#trans" class="quick-item">
-          <div class="q-icon"><i class="fa-solid fa-file-invoice"></i></div>
-          <span class="quick-label">Trans</span>
-        </a>
-        <a href="#report-issue" class="quick-item">
-          <div class="q-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-          <span class="quick-label">Report</span>
-        </a>
-        <a href="#store" class="quick-item">
-          <div class="q-icon"><i class="fa-solid fa-store"></i></div>
-          <span class="quick-label">Store</span>
-        </a>
-        <a href="#bulk" class="quick-item">
-          <div class="q-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
-          <span class="quick-label">Bulk</span>
-        </a>
-        <a href="#security" class="quick-item">
-          <div class="q-icon"><i class="fa-solid fa-shield"></i></div>
-          <span class="quick-label">Security</span>
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <a href="#" class="brand-logo">
-          <div class="brand-icon"><i class="fa-solid fa-wifi"></i></div>
-          ISC Data-<span>Hub</span>
-        </a>
-        <p class="footer-desc">
-          Your trusted source for affordable data bundles in Ghana. Fast, reliable, and secure.
-        </p>
-        <a href="https://wa.me" target="_blank" class="whatsapp-btn">
-          <i class="fa-brands fa-whatsapp"></i> Chat with Us on WhatsApp
-        </a>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Quick Links</h4>
-        <ul class="footer-links">
-          <li><a href="#">Home</a></li>
-          <li><a href="#transactions">Transactions</a></li>
-          <li><a href="#refer">Refer &amp; Earn</a></li>
-          <li><a href="#profile">Profile</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Data Bundles</h4>
-        <ul class="footer-links">
-          <li><a href="#mtn">MTN UP2U</a></li>
-          <li><a href="#at">AirtelTigo iShare</a></li>
-          <li><a href="#telecel">Telecel Bundle <span class="new-tag">NEW</span></a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Contact &amp; Owner</h4>
-        <div class="contact-item">
-          <i class="fa-solid fa-user-tie"></i>
-          <div>
-            <small>Owner</small>
-            <strong>ATEESE ISAAC JUNIOR</strong>
-          </div>
-        </div>
-        <div class="contact-item">
-          <i class="fa-solid fa-envelope"></i>
-          <div>
-            <small>Email</small>
-            <a href="mailto:ateeseisc123@gmail.com" style="color:inherit; text-decoration:none;">ateeseisc123@gmail.com</a>
-          </div>
-        </div>
-        <div class="contact-item">
-          <i class="fa-solid fa-phone"></i>
-          <div>
-            <small>Contact / WhatsApp</small>
-            <a href="tel:055698143" style="color:inherit; text-decoration:none;">055698143</a>
-          </div>
-        </div>
-        <div class="contact-item">
-          <i class="fa-regular fa-clock"></i>
-          <div>
-            <small>Hours</small>
-            Mon - Sun: 8AM - 9PM
-          </div>
-        </div>
-      </div>
+    <div id="bundles"></div>
+    <div class="panel stats">
+      <div>Balance<b>GH₵ 0.00</b></div>
+      <div>Orders<b id="sCount">0</b></div>
+      <div>Data ordered<b id="sGB">0 GB</b></div>
+      <div>Order value<b id="sSum">GH₵ 0</b></div>
     </div>
+    <div class="panel"><h2>Recent orders</h2><div id="recent"></div></div>
+  </section>
+  <section id="orders" hidden><h2>My orders</h2><div id="list"></div></section>
+  <section id="settings" hidden>
+    <h2>Settings</h2>
+    <label>Theme<select id="theme"><option value="">Same as phone</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Number that usually receives data<input id="myPhone" type="tel" inputmode="numeric" placeholder="024 000 0000"></label>
+    <p class="mute">Settings reset when you close the page.</p>
+  </section>
+  <section id="contact" hidden>
+    <h2>Contact us</h2>
+    <p>Owner: Ateese Isaac Junior</p>
+    <p>Phone: <a href="tel:0550698143">0550698143</a></p>
+    <p>Email: <a href="mailto:Ateeseisc123@gmail.com">Ateeseisc123@gmail.com</a></p>
+  </section>
+</main>
+<footer>
+  <p><b>Isc Data-Hub</b></p>
+  <p>MTN, AirtelTigo and Telecel bundles</p>
+  <p><a href="mailto:Ateeseisc123@gmail.com">Ateeseisc123@gmail.com</a><br><a href="tel:0550698143">0550698143</a></p>
+</footer>
+<a class="wa" href="https://wa.me/233550698143" target="_blank">WhatsApp us</a>
 
-    <div class="footer-bottom">
-      &copy; <span id="year"></span> <strong>ISC Data-Hub</strong>. Owned &amp; Managed by <strong>ATEESE ISAAC JUNIOR</strong>. All rights reserved.
-    </div>
-  </footer>
+<dialog id="buy">
+  <h2 id="buyTitle"></h2>
+  <label>Number to receive data<input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="0240000000"></label>
+  <p id="err" role="alert"></p>
+  <button class="primary" id="send">Order on WhatsApp</button>
+  <button data-close>Cancel</button>
+</dialog>
 
-  <script src="script.js"></script>
+<dialog id="login">
+  <h2>Log in</h2>
+  <label>Your name<input id="name" autocomplete="name"></label>
+  <button class="primary" id="doLogin">Log in</button>
+  <button data-close>Cancel</button>
+</dialog>
+
+<script src="script.js"></script>
 </body>
 </html>
