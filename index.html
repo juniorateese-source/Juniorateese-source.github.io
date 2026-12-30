@@ -4,7 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isc Data-Hub</title>
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#10231f;--mute:#566964;--line:#d5dfdc;--brand:#0b5d4e;--on-brand:#fff;--net:#ffcc00;--on-net:#1a1600;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1715;--card:#15231f;--ink:#e8f1ee;--mute:#9db2ac;--line:#2a3d37;--brand:#4cc2a8;--on-brand:#05201a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1715;--card:#15231f;--ink:#e8f1ee;--mute:#9db2ac;--line:#2a3d37;--brand:#4cc2a8;--on-brand:#05201a;color-scheme:dark}
+body.telecel{--net:#d6001c;--on-net:#fff}
+body.airteltigo{--net:#1257a6;--on-net:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--brand);color:var(--on-brand)}
+h1{font-size:1.25rem}h2{font-size:1.15rem;margin-bottom:12px}
+button,input,select{font:inherit;border-radius:8px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px}
+.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+nav{display:none;background:var(--card);border-bottom:1px solid var(--line)}
+nav.open{display:block}
+nav button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0}
+main{max-width:560px;margin:auto;padding:16px}
+section[hidden]{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tabs button[aria-pressed=true]{background:var(--net);color:var(--on-net);border-color:var(--net);font-weight:bold}
+.bundle{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:var(--card);border-left:8px solid var(--net);border-radius:4px 12px 12px 4px;padding:12px;margin-bottom:10px}
+.size{font-size:1.8rem;font-weight:bold}
+input,select{width:100%;padding:10px;margin:4px 0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+p{margin-bottom:10px}.mute{color:var(--mute);font-size:.9rem}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(90vw,360px);margin:auto;padding:18px}
+dialog::backdrop{background:#0008}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.hero{background:var(--brand);color:var(--on-brand);border:0}
+.hero h2{margin:0 0 4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{grid-template-columns:repeat(3,1fr)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats b{display:block;font-size:1.3rem}
+footer{max-width:560px;margin:auto;padding:16px 16px 90px;border-top:1px solid var(--line)}
+footer a{color:inherit}
+.wa{position:fixed;right:16px;bottom:16px;background:#0a7d38;color:#fff;border-radius:30px;padding:12px 18px;text-decoration:none;font-weight:bold}
+</style>
 </head>
 <body>
 <header>
@@ -81,6 +117,81 @@
   <button data-close>Cancel</button>
 </dialog>
 
-<script src="script.js"></script>
+<script>
+// SAMPLE PRICES in GH₵: change these to your real ones. [size, price]
+const PRICES = {
+  MTN:     [["1GB",6],["2GB",12],["5GB",27],["10GB",50]],
+  AirtelTigo: [["1GB",5],["5GB",23],["10GB",44]],
+  Telecel: [["5GB",25],["10GB",47],["20GB",90]]
+};
+const $ = id => document.getElementById(id);
+let net = "MTN", pick = null, user = null;
+const orders = [];
+let gb = 0, sum = 0;
+const h = new Date().getHours();
+$("greet").textContent = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+const wa = t => window.open("https://wa.me/233550698143?text=" + encodeURIComponent(t), "_blank");
+
+function render(){
+  $("bundles").innerHTML = PRICES[net].map((b,i) =>
+    `<div class="bundle"><span class="size">${b[0]}</span><span>GH₵ ${b[1]}</span><button class="primary" data-buy="${i}">Buy</button></div>`).join("");
+  $("list").innerHTML = orders.length ? orders.map(o => `<p>${o}</p>`).join("") : "<p>No orders yet. Pick a bundle on the home page.</p>";
+  stats();
+}
+function stats(){
+  $("sCount").textContent = orders.length;
+  $("sGB").textContent = gb + " GB";
+  $("sSum").textContent = "GH₵ " + sum;
+  $("recent").innerHTML = $("list").innerHTML;
+}
+function show(page){
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== page);
+  $("menu").classList.remove("open");
+  $("menuBtn").setAttribute("aria-expanded","false");
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if(!t) return;
+  if(t.id === "deposit") wa("Hello Isc Data-Hub, I want to deposit money.");
+  if(t.id === "checker") wa("Hello Isc Data-Hub, I want to buy a result checker.");
+  if(t.id === "menuBtn") t.setAttribute("aria-expanded", $("menu").classList.toggle("open"));
+  if(t.dataset.page) show(t.dataset.page);
+  if(t.dataset.net){
+    net = t.dataset.net;
+    document.body.className = net.toLowerCase();
+    document.querySelectorAll("[data-net]").forEach(b => b.setAttribute("aria-pressed", b === t));
+    render();
+  }
+  if(t.dataset.buy){
+    pick = PRICES[net][t.dataset.buy];
+    $("buyTitle").textContent = `${net} ${pick[0]} for GH₵ ${pick[1]}`;
+    $("phone").value = $("myPhone").value.replace(/\s/g,"");
+    $("err").textContent = "";
+    $("buy").showModal();
+  }
+  if(t.hasAttribute("data-close")) t.closest("dialog").close();
+  if(t.id === "auth"){
+    show("home");
+    if(user){ user = null; orders.length = 0; gb = 0; sum = 0; $("myPhone").value = ""; t.textContent = "Log in"; $("hello").textContent = "You've logged out. Pick a bundle to continue."; render(); }
+    else $("login").showModal();
+  }
+  if(t.id === "doLogin" && $("name").value.trim()){
+    user = $("name").value.trim();
+    $("hello").textContent = `Welcome, ${user}.`;
+    $("auth").textContent = "Log out";
+    $("login").close();
+  }
+  if(t.id === "send"){
+    const phone = $("phone").value.replace(/\s/g,"");
+    if(!/^0\d{9}$/.test(phone)){ $("err").textContent = "Enter a 10-digit number starting with 0."; return; }
+    const text = `Hello Isc Data-Hub, I want ${net} ${pick[0]} (GH₵ ${pick[1]}) for ${phone}.` + (user ? ` Name: ${user}` : "");
+    window.open(`https://wa.me/233550698143?text=${encodeURIComponent(text)}`, "_blank");
+    gb += parseInt(pick[0]); sum += pick[1];
+    orders.unshift(`${net} ${pick[0]} for ${phone}, GH₵ ${pick[1]} (opened in WhatsApp)`);
+    $("buy").close(); render();
+  }
+});
+$("theme").onchange = e => document.documentElement.dataset.theme = e.target.value;
+render();
+</script>
 </body>
 </html>
